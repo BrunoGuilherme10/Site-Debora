@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Psicóloga Débora Nascimento Santos</h1>
+        <img src="logopsi.png" alt="">
+
+    </header>
+    <aside class="aside">
+        <nav>
+            <ul class="menu-vertical">
+                <li>
+                    <a href="index.html">
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="sobre.html">
+                        Sobre
+                    </a>
+                </li>
+                <li>
+                    <a href="servicos.html">
+                        
+                        Serviços 
+                    </a>
+                </li>
+                <li>
+                    <a href="contato.html">
+                        
+                        Contato 
+                    </a>
+                </li>
+
+                <li id="item_atual">
+                    <a href="consultorio.html">
+                        
+                        Nosso Consultório 
+                    </a>
+                </li>
+    </aside>
+    <main class="main">
+        <div class="galeria">
+            <img src="consultorio1.png" alt="Consultório 1" class="imagem">
+            <img src="consultorio2.png" alt="Consultório 2" class="imagem">
+            <img src="consultorio3.png" alt="Consultório 3" class="imagem">
+            <img src="consultorio4.png" alt="Consultório 4" class="imagem">
+            
+        </div>
+    
+        <!-- Modal (Lightbox) -->
+        <div id="lightbox" class="lightbox">
+            <button id="prev" class="nav-btn">&#10094;</button>
+            <img id="lightbox-img" src="" alt="">
+            <button id="next" class="nav-btn">&#10095;</button>
+        </div>
+    </main>
+
+
+
+
+
+<footer class="footer">Todos os direitos reservados &copy; 2025 por Psicóloga Débora Nascimento</footer>
+
+<script>
+    const imagens = document.querySelectorAll('.imagem');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    let indexAtual = 0;
+
+    // Função para abrir imagem
+    function abrirImagem(index) {
+        indexAtual = index;
+        lightboxImg.src = imagens[index].src;
+        lightbox.classList.add('ativo');
+    }
+
+    // Clicar em uma imagem
+    imagens.forEach((img, index) => {
+        img.addEventListener('click', () => abrirImagem(index));
+    });
+
+    // Navegar anterior
+    function imagemAnterior() {
+        indexAtual = (indexAtual - 1 + imagens.length) % imagens.length;
+        lightboxImg.src = imagens[indexAtual].src;
+    }
+
+    // Navegar próxima
+    function imagemProxima() {
+        indexAtual = (indexAtual + 1) % imagens.length;
+        lightboxImg.src = imagens[indexAtual].src;
+    }
+
+    // Fechar o lightbox
+    function fecharLightbox() {
+        lightbox.classList.remove('ativo');
+    }
+
+    // Botões clicáveis
+    prevBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        imagemAnterior();
+    });
+
+    nextBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        imagemProxima();
+    });
+
+    lightbox.addEventListener('click', () => fecharLightbox());
+
+    // === CONTROLE PELO TECLADO ===
+    document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('ativo')) return; // só funciona se estiver aberto
+
+        switch (event.key) {
+            case 'ArrowLeft': // seta esquerda
+                imagemAnterior();
+                break;
+            case 'ArrowRight': // seta direita
+                imagemProxima();
+                break;
+            case 'Escape': // tecla Esc
+                fecharLightbox();
+                break;
+        }
+    });
+</script>
+
+
+
+
+
+
+</body>
+</html>
